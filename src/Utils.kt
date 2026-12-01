@@ -12,3 +12,11 @@ fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteA
  * The cleaner shorthand for printing output.
  */
 fun Any?.println() = println(this)
+
+fun Any?.println(pre: String? = null, post: String? = null) {
+    var sb = ""
+    if (pre != null) sb += pre
+    sb += this
+    if (post != null) sb += post
+    kotlin.io.println(sb)
+}
