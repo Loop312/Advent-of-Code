@@ -1,3 +1,5 @@
+package y2025
+
 fun main() {
     val testInput = readInput("Day07_test")
     println(testInput)

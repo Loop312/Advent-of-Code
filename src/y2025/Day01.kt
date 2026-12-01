@@ -1,66 +1,70 @@
+package y2025
+
+import kotlin.math.abs
+
 fun main() {
-    val testInput = readInput("Day03_test")
+    val testInput = readInput("Day01_test")
     println(testInput)
     fun part1(input: List<String>): Int {
-        var sum = 0
+        val indices = 100
+        var currentNumber = 50
+        var zeroCounter = 0
         for (line in input) {
-            val largestCombo = getLargest(line, 2)
-            println(largestCombo)
-            sum += largestCombo.toInt()
+            val direction = line[0]
+            println("currentNumber: $currentNumber")
+            println("nextInstruction: $line")
+            when (direction) {
+                'L' -> currentNumber = (currentNumber + (indices - line.substring(1).toInt())) % indices
+                'R' -> currentNumber = (currentNumber + line.substring(1).toInt()) % indices
+            }
+            if (currentNumber == 0) {
+                zeroCounter += 1
+                println("ZERO COUNTER UP ($zeroCounter)")
+            }
         }
-        return sum
+        return zeroCounter
     }
     //TEST
-//    val testAnswer1 = part1(testInput)
+//    val testAnswer1 = part1(testInput1)
 //    println(testAnswer1)
     //FINAL
     //Read the input from the `src/Day01.txt` file.
-//    val input1 = readInput("Day03")
+//    val input1 = readInput("Day01")
 //    val answer1 = part1(input1)
 //    println(answer1)
 
-    fun part2(input: List<String>): Long {
-        var sum = 0L
+    fun part2(input: List<String>): Int {
+        val indices = 100
+        var currentNumber = 50
+        var zeroCounter = 0
         for (line in input) {
-            val largestCombo = getLargest(line, 12)
-            println(largestCombo)
-            sum += largestCombo.toLong()
+            val direction = line[0]
+            val spinAmount = line.substring(1).toInt()
+            println("currentNumber: $currentNumber")
+            println("nextInstruction: $line")
+            val previousNumber = currentNumber
+            when (direction) {
+                'L' -> currentNumber -= spinAmount
+                'R' -> currentNumber += spinAmount
+            }
+            zeroCounter += abs(currentNumber / indices)
+            if (currentNumber == 0 || previousNumber > 0 && currentNumber < 0 || previousNumber < 0 && currentNumber > 0) {
+                zeroCounter += 1
+            }
+            println("zeroCounter: $zeroCounter")
+            currentNumber %= indices
         }
-        return sum
+        return zeroCounter
     }
     //TEST
 //    val testAnswer2 = part2(testInput)
 //    println(testAnswer2)
     //FINAL
-    val input2 = readInput("Day03")
+    val input2 = readInput("Day01")
     val answer2 = part2(input2)
     println(answer2)
 }
 
-private fun getLargest(line: String, digits: Int): String {
-    if (digits == 0) {
-        return ""
-    }
-    if (line.length <= digits) {
-        return line
-    }
-    for (i in 9 downTo 0) {
-        val target = i.toString()
-        val index = line.indexOf(target)
-
-        // If the digit exists...
-        if (index != -1) {
-            // Check if there are enough characters AFTER this digit to fill the rest
-            val charsRemaining = line.length - (index + 1)
-            val charsNeeded = digits - 1
-
-            if (charsRemaining >= charsNeeded) {
-                return target + getLargest(line.substring(index + 1), digits - 1)
-            }
-        }
-    }
-    return ""
-}
 
 /*
 PART 1

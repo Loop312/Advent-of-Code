@@ -1,4 +1,4 @@
-# AOC-2025
+# AOC-y2025
 
 Welcome to the Advent of Code[^aoc] Kotlin project created by [loop312][github] using the [Advent of Code Kotlin Template][template] delivered by JetBrains.
 

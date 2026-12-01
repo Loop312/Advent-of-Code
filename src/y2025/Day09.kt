@@ -1,3 +1,6 @@
+package y2025
+
+import println
 import kotlin.math.abs
 import kotlin.time.measureTime
 

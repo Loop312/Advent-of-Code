@@ -1,3 +1,7 @@
+package y2025
+
+import kotlin.text.iterator
+
 fun main() {
 //    val testInput = readInput("Day06_test")
 //    println(testInput)
