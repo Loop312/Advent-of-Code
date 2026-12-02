@@ -1,14 +1,25 @@
 package y2026
 
 import println
+import kotlin.time.measureTime
 
 fun main() {
-    part1()
-    part2()
+    var input: List<String>
+    measureTime {
+        println("Input Read Started")
+        input = readInput("Day01")
+    }.println("Input Read Finished: ")
+    measureTime {
+        println("PART 1 STARTED")
+        part1(input)
+    }.println("PART 1 TOOK: ")
+    measureTime {
+        println("PART 2: STARTED")
+        part2(input)
+    }.println("PART 2 TOOK: ")
 }
 
-private fun part1() {
-    val input = readInput("Day01")
+private fun part1(input: List<String>) {
     val map = mutableMapOf<String, Long>()
     input.forEach { line ->
         map[line] = (map[line] ?: 0) + 1
@@ -23,8 +34,7 @@ private fun part1() {
     product.println("Answer 1: ")
 }
 
-private fun part2() {
-    val input = readInput("Day01")
+private fun part2(input: List<String>) {
     val map = mutableMapOf<String, Long>()
     input.forEach { line ->
         map[line] = (map[line] ?: 0) + 1
